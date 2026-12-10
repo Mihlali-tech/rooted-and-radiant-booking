@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reserve Your Visit — Rooted &amp; Radiant</title>
+<meta name="description" content="Reserve your private in-home hair experience with Rooted & Radiant. Choose your experience, your date, and secure it with a deposit.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,500;0,600;1,500&family=Work+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="brand">Rooted &amp; Radiant <small>Private Hair Studio</small></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="gallery.html">Portfolio</a></li>
+      <li><a href="services.html">Experiences</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="book.html" class="nav-cta current">Reserve your visit</a></li>
+    </ul>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
+  </div>
+</nav>
+
+<header class="page-hero">
+  <div class="container">
+    <span class="eyebrow">Reserve</span>
+    <h1>Reserve your visit.</h1>
+    <p>A short, considered process — choose your experience, refine it to your preference, and secure your appointment with a deposit. Live slot availability prevents double bookings.</p>
+  </div>
+</header>
+
+<section class="section">
+  <div class="container">
+    <div class="book-wrap">
+      <div class="book-side">
+        <div class="policy-card">
+          <h4>What to expect</h4>
+          <ul>
+            <li>Appointments are available seven days a week, with a limited number of visits held each week to protect the quality of every appointment.</li>
+            <li>Certain quicker experiences can be arranged on weekdays; longer, more involved experiences are generally reserved for weekends so there is no need to rush.</li>
+            <li>Available dates and times are checked live against the booking API once you've chosen your experience.</li>
+          </ul>
+        </div>
+        <div class="policy-card">
+          <h4>Deposit &amp; hairpiece</h4>
+          <ul>
+            <li>A deposit secures your appointment and protects your reserved time — it is deducted from your total, with the balance settled on the day.</li>
+            <li>Our signature Londie&nbsp;London hairpiece is included as standard on relevant experiences. Prefer to use your own hair or a different piece? Simply note it when you reserve, at no extra charge.</li>
+            <li>We kindly request 48 hours' notice for any rescheduling.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div>
+        <div class="steps-track">
+          <div class="seg"><i id="segFill1"></i></div>
+          <div class="seg"><i id="segFill2"></i></div>
+          <div class="seg"><i id="segFill3"></i></div>
+          <div class="seg"><i id="segFill4"></i></div>
+        </div>
+        <div class="step-labels">
+          <span id="lbl1" class="active">Experience</span>
+          <span id="lbl2">Date &amp; time</span>
+          <span id="lbl3">Location</span>
+          <span id="lbl4">Your details</span>
+        </div>
+
+        <form class="booking-card" id="bookingForm" novalidate>
+
+          <!-- STEP 1 : EXPERIENCE + CUSTOMISE -->
+          <div class="step-panel active" data-step="1">
+            <h3 style="margin-bottom:18px;">Which experience would you like?</h3>
+            <div class="style-grid" id="styleGrid"></div>
+
+            <div class="customize-panel" id="customizePanel" style="display:none;">
+              <h4 id="customizeTitle">Refine your experience</h4>
+              <p class="sub">Adjust to your preference — the total updates as you choose.</p>
+              <div id="sizeOptionsWrap" style="display:none;">
+                <label class="field-label">Fullness</label>
+                <div class="option-row" id="sizeOptionsRow"></div>
+              </div>
+              <div id="lengthOptionsWrap" style="display:none;">
+                <label class="field-label">Length</label>
+                <div class="option-row" id="lengthOptionsRow"></div>
+              </div>
+              <div class="price-live">
+                <div>
+                  <span class="lbl">Your total</span><br>
+                  <span class="val" id="livePrice">—</span>
+                </div>
+                <div class="dep-val" id="liveDeposit">—</div>
+              </div>
+            </div>
+
+            <label class="field-label" for="styleNotes">Anything else we should know? (optional)</label>
+            <textarea id="styleNotes" rows="2" placeholder="e.g. hair type, colour preference, or a reference you'll send by WhatsApp"></textarea>
+            <div class="step-nav">
+              <span></span>
+              <button type="button" class="btn btn-primary" id="toStep2">Continue</button>
+            </div>
+          </div>
+
+          <!-- STEP 2 : DATE & TIME -->
+          <div class="step-panel" data-step="2">
+            <h3 style="margin-bottom:18px;">Choose a date &amp; time</h3>
+            <label class="field-label" for="bookingDate">Date</label>
+            <input type="date" id="bookingDate">
+            <div class="day-note" id="dayNote">Choose your experience first to see available days.</div>
+
+            <label class="field-label">Time</label>
+            <div class="time-grid" id="timeGrid"></div>
+
+            <div class="step-nav">
+              <button type="button" class="btn btn-ghost" data-back="1">Back</button>
+              <button type="button" class="btn btn-primary" id="toStep3">Continue</button>
+            </div>
+          </div>
+
+          <!-- STEP 3 : LOCATION -->
+          <div class="step-panel" data-step="3">
+            <h3 style="margin-bottom:18px;">Where should we come to?</h3>
+            <label class="field-label" for="locationInput">Address</label>
+            <input type="text" id="locationInput" placeholder="Start typing your address…" autocomplete="off">
+            <div class="map-box" id="mapBox">Start typing your address above — it will pin on the map here.</div>
+
+            <label class="field-label">Hairpiece</label>
+            <div class="radio-row">
+              <label class="radio-pill selected" id="hpLondiePill">
+                <input type="radio" name="hairpiece" value="Londie London (standard)" checked> Londie London hairpiece (included)
+              </label>
+              <label class="radio-pill" id="hpOwnPill">
+                <input type="radio" name="hairpiece" value="Client's own hair/hairpiece"> I'll provide my own hair
+              </label>
+            </div>
+
+            <div class="step-nav">
+              <button type="button" class="btn btn-ghost" data-back="2">Back</button>
+              <button type="button" class="btn btn-primary" id="toStep4">Continue</button>
+            </div>
+          </div>
+
+          <!-- STEP 4 : DETAILS + PAY -->
+          <div class="step-panel" data-step="4">
+            <h3 style="margin-bottom:18px;">Your details</h3>
+            <div class="two-col">
+              <div>
+                <label class="field-label" for="clientName">Full name</label>
+                <input type="text" id="clientName" placeholder="Your name" required>
+              </div>
+              <div>
+                <label class="field-label" for="clientPhone">Cell number</label>
+                <input type="tel" id="clientPhone" placeholder="0XX XXX XXXX" required>
+              </div>
+            </div>
+            <label class="field-label" for="clientEmail">Email address</label>
+            <input type="email" id="clientEmail" placeholder="you@email.com" required>
+
+            <div class="summary-box" id="summaryBox"></div>
+
+            <div class="form-msg" id="formMsg"></div>
+
+            <div class="step-nav">
+              <button type="button" class="btn btn-ghost" data-back="3">Back</button>
+              <button type="submit" class="btn btn-primary" id="payBtn">Confirm &amp; secure with deposit</button>
+            </div>
+          </div>
+
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<form id="payfastForm" action="https://sandbox.payfast.co.za/eng/process" method="post" style="display:none;"></form>
+
+<footer id="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h4>Rooted &amp; Radiant</h4>
+        <p>A private mobile hair studio for women who value their time as much as their hair. Serving Pretoria and surrounding areas, by appointment.</p>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <a href="mailto:studio@rootedandradiant.co.za">studio@rootedandradiant.co.za</a>
+        <a href="tel:+27000000000">+27 00 000 0000</a>
+        <a href="contact.html">Studio enquiries</a>
+      </div>
+      <div>
+        <h4>Appointments</h4>
+        <p>By reservation, Monday through Sunday.<br>A limited number of visits are held each week.</p>
+        <p>Pretoria, with travel to surrounding areas.</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Rooted &amp; Radiant. All rights reserved.</span>
+      <span>Deposits secure your appointment and are non-refundable within 48 hours of your visit.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="config.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
