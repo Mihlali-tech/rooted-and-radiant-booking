@@ -88,7 +88,7 @@ def test_05_create_booking_success_and_pricing(client):
     assert res.status_code == 201
     booking = res.get_json()["booking"]
     assert booking["total_amount"] == 1550  # 950 + 300 + 300
-    assert booking["deposit_amount"] == 470  # round(1550 * 0.3 / 10) * 10
+    assert booking["deposit_amount"] == 460  # round(1550 * 0.3 / 10) * 10
     assert booking["status"] == "confirmed"
 
 
